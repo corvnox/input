@@ -29,8 +29,8 @@ the PTY master.
 ## Status
 
 First milestone: a single root crate `corvnox-input` (v0.1.0, edition 2024,
-MSRV/toolchain 1.100.0), one `corvnox-types` dependency from `corvnox/libs`, and 11
-integration tests in four files (0 unit tests).
+MSRV/toolchain 1.100.0), one `corvnox-types` dependency from `corvnox/libs`, and 25
+integration tests in nine files (0 unit tests).
 
 Implemented: legacy/VT key table, `modifyOtherKeys` fallback, Kitty keyboard
 encoding with flags 1/2/4/8/16 and bounded 16-entry stack, mouse routing for

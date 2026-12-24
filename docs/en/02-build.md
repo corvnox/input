@@ -45,14 +45,24 @@ above. Read-only `contents` permission. No fuzz, deny, semver, or bench job yet.
 
 ## Test layout
 
-Integration tests in `tests/` (0 unit tests in `src/`, 11 tests in four files):
+Integration tests in `tests/` (0 unit tests in `src/`, 25 tests in nine files):
 
 - `tests/keyboard_legacy.rs` (3) — characters/control/Alt/Ctrl,
   editing/cursor/F-keys, keypad modes, release ignored.
-- `tests/keyboard_kitty.rs` (3) — push/pop/set/reset stack and 16 cap, default
-  text vs escape, all-keys/event-types/alternate/text flags.
+- `tests/keyboard_legacy_edges.rs` (2) — Tab/editing/F-key edges, full keypad
+  tables, invalid F/keypad digits.
+- `tests/keyboard_modify.rs` (3) — `modifyOtherKeys` levels/clamping, format
+  and modifiers, Caps/Num exclusion, release/repeat, legacy fallback.
+- `tests/keyboard_kitty.rs` (4) — stack push/pop/set/reset, 16 cap and
+  eviction, default text vs escape, flags 1/2/4/8/16.
+- `tests/keyboard_kitty_edges.rs` (4) — alternate fields/missing sides,
+  associated text code points, event types, modifier/lock bits.
+- `tests/keyboard_kitty_codes.rs` (2) — functional/keypad codes, unknown codes
+  ignored, fallback when disabled or flags zero.
 - `tests/mouse.rs` (3) — SGR press/release/wheel/modifiers, mode routing and
   legacy limits, urxvt and pixel protocols.
+- `tests/mouse_precedence.rs` (2) — protocol precedence, reserved `mouse_utf8`,
+  button/modifier bits, legacy coordinate boundary.
 - `tests/paste_focus_ime.rs` (2) — bracketed/raw paste and 1 MiB cap boundary,
   focus gating, IME commit.
 

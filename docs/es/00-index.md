@@ -30,8 +30,8 @@ escribe los bytes codificados en el máster de la PTY.
 ## Estado
 
 Primer hito: un crate raíz `corvnox-input` (v0.1.0, edición 2024, MSRV/toolchain
-1.100.0), una dependencia `corvnox-types` de `corvnox/libs` y 11 pruebas de integración en
-cuatro archivos (0 unitarias).
+1.100.0), una dependencia `corvnox-types` de `corvnox/libs` y 25 pruebas de integración en
+nueve archivos (0 unitarias).
 
 Implementado: tabla legacy/VT de teclas, fallback `modifyOtherKeys`, codificación
 Kitty con flags 1/2/4/8/16 y pila acotada de 16 entradas, enrutamiento de ratón

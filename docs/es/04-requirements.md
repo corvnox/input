@@ -51,13 +51,12 @@ Objetivo/no implementado: adaptador de mapas de teclado del SO/XKB, preedit de I
 
 ## Cobertura de pruebas
 
-- `cargo test --workspace`: 11 pruebas de integración en cuatro archivos, 0 unitarias: `keyboard_legacy.rs`, `keyboard_kitty.rs`, `mouse.rs`, `paste_focus_ime.rs`.
-- Cubierto: carácter/Ctrl/Alt/text legacy, cursor/modos aplicación, F-keys, keypad, release; pila/tope/set/reset Kitty, texto por defecto, flags 1/2/4/8/16; SGR press/release/rueda/modificadores, filtrado por modo, límite legacy, urxvt, píxel; tope de pegado exacto y +1, con/sin corchetes, foco e IME.
-- Sin cubrir: rama `modifyOtherKeys`, campos alternos/`release` Kitty, conteos parciales y expulsión de `kitty_pop`, rutas `mouse_utf8`/no soportadas, propiedad/fuzz, comparación con terminales, benchmarks.
+- `cargo test --workspace`: 25 pruebas de integración en nueve archivos, 0 unitarias.
+- Cubierto: carácter/Ctrl/Alt/text legacy, cursor/modos aplicación, F-keys (incluidas inválidas), keypad normal/aplicación completo, release; `modifyOtherKeys` niveles 0/1/2, recorte, formato/modificadores, exclusión Caps/Num, release/repeat, fallback; pila/tope/set/reset Kitty, pop parcial/expulsión, texto por defecto, flags 1/2/4/8/16, campos alternos, texto asociado, tipos de evento, códigos funcionales/keypad, bits bloqueo/modificador, fallback deshabilitado/flags cero; SGR press/release/rueda/modificadores, filtrado por modo, precedencia límite legacy/urxvt/píxel, `mouse_utf8` reservado; pegado tope exacto/+1, con/sin corchetes, foco e IME.
+- Sin cubrir: propiedad/fuzz, comparación con terminales, benchmarks y rutas `InputError::Unsupported`.
 
 ## Trabajo futuro
 
-1. Probar `modifyOtherKeys` (incluido filtrado de release), campos alternos faltantes y expulsión de pila Kitty, y esquinas de precedencia de ratón.
-2. Integrar XKB/mapa de teclado en el borde del host y decidir la propiedad de la protección de pegado (sanitizar/confirmar antes de `encode_paste`).
-3. Agregar fuzz/propiedades para pánicos, límites y salida determinista; cablear `cargo-deny`, `cargo-semver-checks` y chequeos de docs en CI.
-4. Revisar `InputError::Unsupported`, manejo de consultas Kitty en la capa de modos y política de codificación píxel/UTF-8 con fixtures.
+1. Integrar XKB/mapa de teclado en el borde del host y decidir la propiedad de la protección de pegado (sanitizar/confirmar antes de `encode_paste`).
+2. Agregar fuzz/propiedades para pánicos, límites y salida determinista; cablear `cargo-deny`, `cargo-semver-checks` y chequeos de docs en CI.
+3. Revisar `InputError::Unsupported`, manejo de consultas Kitty en la capa de modos y política de codificación píxel/UTF-8 con fixtures.

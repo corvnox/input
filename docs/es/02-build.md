@@ -47,15 +47,25 @@ ni bench.
 
 ## Estructura de pruebas
 
-Pruebas de integración en `tests/` (0 unitarias en `src/`, 11 pruebas en cuatro
+Pruebas de integración en `tests/` (0 unitarias en `src/`, 25 pruebas en nueve
 archivos):
 
 - `tests/keyboard_legacy.rs` (3) — caracteres/control/Alt/Ctrl legacy,
   edición/cursor/F-keys, modos de keypad, release ignorado.
-- `tests/keyboard_kitty.rs` (3) — pila push/pop/set/reset y tope 16, texto por
-  defecto vs escape, flags all-keys/event-types/alternate/text.
+- `tests/keyboard_legacy_edges.rs` (2) — bordes de Tab/edición/F-keys, tablas
+  completas de keypad, F/dígitos keypad inválidos.
+- `tests/keyboard_modify.rs` (3) — `modifyOtherKeys` niveles/recorte, formato
+  y modificadores, exclusión Caps/Num, release/repeat, fallback legacy.
+- `tests/keyboard_kitty.rs` (4) — pila push/pop/set/reset, tope 16 y expulsión,
+  texto por defecto vs escape, flags 1/2/4/8/16.
+- `tests/keyboard_kitty_edges.rs` (4) — campos alternos/lados faltantes, texto
+  asociado, tipos de evento, bits modificador/bloqueo.
+- `tests/keyboard_kitty_codes.rs` (2) — códigos funcionales/keypad, códigos
+  desconocidos ignorados, fallback deshabilitado o flags cero.
 - `tests/mouse.rs` (3) — SGR press/release/rueda/modificadores, enrutamiento de
   modos y límites legacy, urxvt y píxel.
+- `tests/mouse_precedence.rs` (2) — precedencia de protocolos, `mouse_utf8`
+  reservado, bits botón/modificador, frontera de coordenadas legacy.
 - `tests/paste_focus_ime.rs` (2) — pegado con/sin corchetes y frontera de 1 MiB,
   compuerta de foco y confirmación de IME.
 

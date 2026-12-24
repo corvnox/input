@@ -77,23 +77,23 @@ terminal mode parsing from byte streams.
 
 ## Testing coverage
 
-- `cargo test --workspace`: 11 integration tests across four files, 0 unit tests:
-  `keyboard_legacy.rs`, `keyboard_kitty.rs`, `mouse.rs`, `paste_focus_ime.rs`.
-- Covered: legacy char/Ctrl/Alt/text, cursor/app modes, F-keys, keypad, release;
-  Kitty stack/cap/set/reset, default text, flags 1/2/4/8/16; SGR press/release/
-  wheel/modifiers, mode filtering, legacy limit, urxvt, pixel; paste cap exact
-  and +1 boundary, bracketed/raw, focus gating, IME commit.
-- Not covered: `modifyOtherKeys` branch tests, Kitty release/alternate edge
-  fields, `kitty_pop` partial counts and eviction details, `mouse_utf8`/
-  unsupported paths, property/fuzz tests, differential checks, benchmarks.
+- `cargo test --workspace`: 25 integration tests across nine files, 0 unit tests.
+- Covered: legacy char/Ctrl/Alt/text, cursor/app modes, F-keys (incl. invalid),
+  keypad normal/app all keys, release; `modifyOtherKeys` levels 0/1/2, clamping,
+  format/modifiers, Caps/Num exclusion, release/repeat, fallback; Kitty stack/
+  cap/set/reset, partial pop/eviction, default text, flags 1/2/4/8/16, alternate
+  fields, associated text, event types, functional/keypad codes, lock/modifier
+  bits, disabled/zero-flag fallback; SGR press/release/wheel/modifiers, mode
+  filtering, legacy limit/urxvt/pixel precedence, reserved `mouse_utf8`; paste
+  cap exact/+1, bracketed/raw, focus gating, IME commit.
+- Not covered: property/fuzz tests, differential checks, benchmarks, and
+  `InputError::Unsupported` paths.
 
 ## Future work
 
-1. Test `modifyOtherKeys` (including release filtering), Kitty alternate missing
-   fields and stack eviction, and mouse protocol precedence corners.
-2. Add XKB/keymap integration at the host edge and decide paste protection
+1. Add XKB/keymap integration at the host edge and decide paste protection
    ownership (sanitize/confirm before `encode_paste`).
-3. Add fuzz/property tests for panics, bounds, and deterministic output; wire
+2. Add fuzz/property tests for panics, bounds, and deterministic output; wire
    `cargo-deny`, `cargo-semver-checks`, and docs checks into CI.
-4. Revisit `InputError::Unsupported` usage, Kitty query handling in the mode
+3. Revisit `InputError::Unsupported` usage, Kitty query handling in the mode
    layer, and pixel/UTF-8 mouse encoding policy with fixtures.
