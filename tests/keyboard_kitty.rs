@@ -52,6 +52,38 @@ fn kitty_stack_push_pop_set_reset() {
 }
 
 #[test]
+fn kitty_stack_partial_pop_and_eviction() {
+    let mut modes = InputModes::new();
+    modes.kitty_push(1);
+    modes.kitty_push(2);
+    modes.kitty_push(4);
+    assert_eq!(modes.kitty_stack_len(), 3);
+    assert_eq!(modes.kitty_flags(), 4);
+    modes.kitty_pop(2);
+    assert_eq!(modes.kitty_flags(), 1);
+    assert!(modes.kitty_enabled());
+    assert_eq!(modes.kitty_stack_len(), 1);
+    modes.kitty_pop(3);
+    assert_eq!(modes.kitty_flags(), 0);
+    assert!(!modes.kitty_enabled());
+    assert_eq!(modes.kitty_stack_len(), 0);
+
+    let mut full = InputModes::new();
+    full.kitty_push(10);
+    for flags in 1..=16 {
+        full.kitty_push(flags);
+    }
+    assert_eq!(full.kitty_stack_len(), 16);
+    assert_eq!(full.kitty_flags(), 16);
+    full.kitty_pop(15);
+    assert_eq!(full.kitty_flags(), 1);
+    assert_eq!(full.kitty_stack_len(), 1);
+    full.kitty_pop(1);
+    assert_eq!(full.kitty_flags(), 0);
+    assert!(!full.kitty_enabled());
+}
+
+#[test]
 fn kitty_default_text_and_modified_escape() {
     let mut modes = InputModes::new();
     modes.kitty_push(KITTY_DISAMBIGUATE);
