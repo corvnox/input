@@ -1,0 +1,17 @@
+[package]
+name = "corvnox-input"
+description = "Deterministic terminal input encoding for Corvnox Terminal: keys, kitty keyboard, modifyOtherKeys, mouse, paste, focus and IME commits"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/corvnox/input"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dependencies]
+corvnox-types = { git = "https://github.com/corvnox/libs", package = "corvnox-types" }
