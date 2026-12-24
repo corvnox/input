@@ -51,9 +51,9 @@ Objetivo/no implementado: adaptador de mapas de teclado del SO/XKB, preedit de I
 
 ## Cobertura de pruebas
 
-- `cargo test --workspace`: 25 pruebas de integración en nueve archivos, 0 unitarias.
+- `cargo test --workspace`: 26 pruebas de integración en diez archivos, 0 unitarias.
 - Cubierto: carácter/Ctrl/Alt/text legacy, cursor/modos aplicación, F-keys (incluidas inválidas), keypad normal/aplicación completo, release; `modifyOtherKeys` niveles 0/1/2, recorte, formato/modificadores, exclusión Caps/Num, release/repeat, fallback; pila/tope/set/reset Kitty, pop parcial/expulsión, texto por defecto, flags 1/2/4/8/16, campos alternos, texto asociado, tipos de evento, códigos funcionales/keypad, bits bloqueo/modificador, fallback deshabilitado/flags cero; SGR press/release/rueda/modificadores, filtrado por modo, precedencia límite legacy/urxvt/píxel, `mouse_utf8` reservado; pegado tope exacto/+1, con/sin corchetes, foco e IME.
-- Sin cubrir: propiedad/fuzz, comparación con terminales, benchmarks y rutas `InputError::Unsupported`.
+- Fuzz smoke determinista (`tests/fuzz.rs`) y objetivo cargo-fuzz (`fuzz/fuzz_input.rs`) existen; benchmarks base en `00-index`. Quedan `InputError::Unsupported`, comparación con terminales y XKB.
 
 ## Trabajo futuro
 
