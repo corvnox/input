@@ -15,3 +15,7 @@ all = { level = "warn", priority = -1 }
 
 [dependencies]
 corvnox-types = { git = "https://github.com/corvnox/libs", package = "corvnox-types" }
+
+[[bench]]
+name = "input"
+harness = false

@@ -77,7 +77,7 @@ terminal mode parsing from byte streams.
 
 ## Testing coverage
 
-- `cargo test --workspace`: 25 integration tests across nine files, 0 unit tests.
+- `cargo test --workspace`: 26 integration tests across ten files, 0 unit tests.
 - Covered: legacy char/Ctrl/Alt/text, cursor/app modes, F-keys (incl. invalid),
   keypad normal/app all keys, release; `modifyOtherKeys` levels 0/1/2, clamping,
   format/modifiers, Caps/Num exclusion, release/repeat, fallback; Kitty stack/
@@ -86,8 +86,9 @@ terminal mode parsing from byte streams.
   bits, disabled/zero-flag fallback; SGR press/release/wheel/modifiers, mode
   filtering, legacy limit/urxvt/pixel precedence, reserved `mouse_utf8`; paste
   cap exact/+1, bracketed/raw, focus gating, IME commit.
-- Not covered: property/fuzz tests, differential checks, benchmarks, and
-  `InputError::Unsupported` paths.
+- Deterministic fuzz smoke (`tests/fuzz.rs`) and cargo-fuzz target
+  (`fuzz/fuzz_input.rs`) exist; benchmarks baseline is in `00-index`.
+  `InputError::Unsupported`, differential checks and XKB remain pending.
 
 ## Future work
 

@@ -30,8 +30,8 @@ escribe los bytes codificados en el máster de la PTY.
 ## Estado
 
 Primer hito: un crate raíz `corvnox-input` (v0.1.0, edición 2024, MSRV/toolchain
-1.100.0), una dependencia `corvnox-types` de `corvnox/libs` y 25 pruebas de integración en
-nueve archivos (0 unitarias).
+1.100.0), una dependencia `corvnox-types` de `corvnox/libs` y 26 pruebas de integración en
+diez archivos (0 unitarias).
 
 Implementado: tabla legacy/VT de teclas, fallback `modifyOtherKeys`, codificación
 Kitty con flags 1/2/4/8/16 y pila acotada de 16 entradas, enrutamiento de ratón
@@ -49,6 +49,12 @@ respuestas a consultas del teclado Kitty.
 3. [Uso](03-usage.md) — ejemplos Rust con la API real.
 4. [Requisitos](04-requirements.md) — requisitos, límites, cobertura, trabajo
    futuro.
+
+## Benchmarks
+
+Base con `cargo bench` (optimizado, corrida local): codificación de teclas
+53,7M eventos/s; pegado 62 GiB/s (en memoria). El fuzz smoke determinista es
+`tests/fuzz.rs`; el objetivo `cargo-fuzz` es `fuzz/fuzz_input.rs`.
 
 ## Licencia
 

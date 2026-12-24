@@ -1,0 +1,21 @@
+[package]
+name = "corvnox-input-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+corvnox-input = { path = ".." }
+corvnox-types = { git = "https://github.com/corvnox/libs", package = "corvnox-types" }
+
+[[bin]]
+name = "fuzz_input"
+path = "fuzz_input.rs"
+doc = false
+bench = false
